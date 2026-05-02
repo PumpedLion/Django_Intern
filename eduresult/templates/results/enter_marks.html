@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Enter Marks{% endblock %}
+{% block page_title %}Enter Student Marks{% endblock %}
+{% block nav_enter_marks %}active{% endblock %}
+
+{% block content %}
+
+<div style="display:grid; grid-template-columns: 420px 1fr; gap:24px; align-items:start;">
+
+    <!-- Form Card -->
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-pencil-square" style="color:#6366f1;margin-right:8px;"></i>Record Marks</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label" for="id_student">Select Student</label>
+                    <select name="student" id="id_student" class="form-control" required>
+                        <option value="" disabled selected>— Choose a student —</option>
+                        {% for s in students %}
+                            <option value="{{ s.user.id }}">
+                                {{ s.user.username }}
+                                {% if s.symbol_number %}({{ s.symbol_number }}){% endif %}
+                                — {{ s.class_section.grade }} {{ s.class_section.section }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="id_exam_subject">Subject / Exam</label>
+                    <select name="exam_subject" id="id_exam_subject" class="form-control" required>
+                        <option value="" disabled selected>— Choose a subject —</option>
+                        {% for es in exam_subjects %}
+                            <option value="{{ es.id }}">
+                                {{ es.subject.name }} — {{ es.exam_class.exam.name }}
+                                (Full: {{ es.full_marks }}, Pass: {{ es.pass_marks }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="id_marks">Marks Obtained</label>
+                    <input type="number" name="marks" id="id_marks" class="form-control"
+                           placeholder="e.g. 75" min="0" max="100" required>
+                    <div style="margin-top:6px; font-size:.75rem; color:#94a3b8;">
+                        Enter a value between 0 and the subject's full marks.
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:8px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                        <i class="bi bi-check-circle"></i> Save Marks
+                    </button>
+                    <button type="reset" class="btn btn-outline">
+                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+
+        <div class="card animate-up">
+            <div class="card-header">
+                <h2><i class="bi bi-list-check" style="color:#6366f1;margin-right:8px;"></i>Your Assignments</h2>
+            </div>
+            <div class="card-body" style="padding:0;">
+                {% if assignments %}
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Subject</th><th>Class</th><th>Section</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for a in assignments %}
+                        <tr>
+                            <td style="font-weight:600;">{{ a.subject.name }}</td>
+                            <td>{{ a.class_section.grade }}</td>
+                            <td><span class="badge" style="background:#ede9fe;color:#7c3aed;">{{ a.class_section.section }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div style="padding:32px; text-align:center; color:#94a3b8;">
+                    <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:8px;"></i>
+                    <p style="font-size:.85rem;">No assignments found.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card animate-up" style="border-left:4px solid #6366f1;">
+            <div class="card-body">
+                <div style="font-weight:700; color:#0f172a; margin-bottom:10px; font-size:.9rem;">
+                    <i class="bi bi-lightbulb" style="color:#f59e0b;margin-right:6px;"></i> Instructions
+                </div>
+                <ul style="font-size:.82rem; color:#64748b; line-height:1.8; padding-left:16px;">
+                    <li>Select the student and the correct subject + exam combination.</li>
+                    <li>Enter marks within the allowed range.</li>
+                    <li>Duplicate entries for the same student + subject will be rejected.</li>
+                    <li>Marks cannot be changed after saving — contact admin to update.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

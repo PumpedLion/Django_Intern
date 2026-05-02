@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}School Admin Dashboard{% endblock %}
+{% block page_title %}School Admin Dashboard{% endblock %}
+{% block nav_admin_dash %}active{% endblock %}
+
+{% block content %}
+
+<!-- Stats Row -->
+<div class="stats-grid">
+    <a href="/admin/accounts/user/?role=TEACHER" class="stat-card animate-up">
+        <div class="stat-icon icon-purple"><i class="bi bi-person-workspace"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ teacher_count }}</div>
+            <div class="stat-label">Teachers</div>
+        </div>
+    </a>
+
+    <a href="/admin/accounts/user/?role=STUDENT" class="stat-card animate-up">
+        <div class="stat-icon icon-green"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ student_count }}</div>
+            <div class="stat-label">Students</div>
+        </div>
+    </a>
+
+    <a href="/admin/academics/classsection/" class="stat-card animate-up">
+        <div class="stat-icon icon-sky"><i class="bi bi-building"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ class_count }}</div>
+            <div class="stat-label">Classes</div>
+        </div>
+    </a>
+
+    <a href="/admin/exams/exam/" class="stat-card animate-up">
+        <div class="stat-icon icon-amber"><i class="bi bi-file-earmark-text"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ exam_count }}</div>
+            <div class="stat-label">Exams</div>
+        </div>
+    </a>
+</div>
+
+<!-- Management Sections -->
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:24px;">
+
+    <!-- Academics -->
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-book" style="color:#6366f1;margin-right:8px;"></i>Academics</h2>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+            <a href="/admin/academics/classsection/add/" class="btn btn-outline">
+                <i class="bi bi-plus-circle"></i> Add Class / Section
+            </a>
+            <a href="/admin/academics/subject/add/" class="btn btn-outline">
+                <i class="bi bi-plus-circle"></i> Add Subject
+            </a>
+            <a href="/admin/academics/teachingassignment/add/" class="btn btn-outline">
+                <i class="bi bi-person-plus"></i> Assign Teacher to Class
+            </a>
+            <a href="/admin/academics/studentprofile/add/" class="btn btn-outline">
+                <i class="bi bi-person-plus"></i> Add Student Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- Exams -->
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-file-earmark-text" style="color:#6366f1;margin-right:8px;"></i>Exams</h2>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+            <a href="/admin/exams/exam/add/" class="btn btn-outline">
+                <i class="bi bi-plus-circle"></i> Create New Exam
+            </a>
+            <a href="/admin/exams/examclass/add/" class="btn btn-outline">
+                <i class="bi bi-link"></i> Link Exam to Class
+            </a>
+            <a href="/admin/exams/examsubject/add/" class="btn btn-outline">
+                <i class="bi bi-journal-plus"></i> Add Exam Subjects
+            </a>
+            <a href="/admin/exams/exam/" class="btn btn-primary">
+                <i class="bi bi-list-ul"></i> View All Exams
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Users & Results -->
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-people" style="color:#6366f1;margin-right:8px;"></i>User Management</h2>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+            <a href="/admin/accounts/user/add/" class="btn btn-outline">
+                <i class="bi bi-person-plus"></i> Add New User
+            </a>
+            <a href="/admin/accounts/user/" class="btn btn-outline">
+                <i class="bi bi-list-ul"></i> View All Users
+            </a>
+        </div>
+    </div>
+
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-bar-chart" style="color:#6366f1;margin-right:8px;"></i>Results</h2>
+        </div>
+        <div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+            <a href="/admin/results/mark/" class="btn btn-outline">
+                <i class="bi bi-list-check"></i> View All Marks
+            </a>
+            <a href="/admin/" class="btn btn-primary">
+                <i class="bi bi-gear-fill"></i> Full Admin Panel
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

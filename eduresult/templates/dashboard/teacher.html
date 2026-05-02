@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block page_title %}Teacher Dashboard{% endblock %}
+{% block nav_teacher_dash %}active{% endblock %}
+
+{% block content %}
+
+<!-- Stats Row -->
+<div class="stats-grid">
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-purple"><i class="bi bi-person-workspace"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ assignments.count }}</div>
+            <div class="stat-label">Teaching Assignments</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-green"><i class="bi bi-journal-text"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ assignments|length }}</div>
+            <div class="stat-label">Subjects Assigned</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up" style="cursor:default;">
+        <div class="stat-icon icon-sky"><i class="bi bi-building"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ request.user.school.name|default:"—" }}</div>
+            <div class="stat-label">Your School</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card animate-up" style="margin-bottom: 24px;">
+    <div class="card-header">
+        <h2><i class="bi bi-lightning-charge" style="color:#6366f1;margin-right:8px;"></i>Quick Actions</h2>
+    </div>
+    <div class="card-body" style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="/results/enter-marks/" class="btn btn-primary">
+            <i class="bi bi-pencil-square"></i> Enter Student Marks
+        </a>
+        <a href="/admin/" class="btn btn-outline">
+            <i class="bi bi-gear"></i> Admin Panel
+        </a>
+    </div>
+</div>
+
+<!-- Assignments Table -->
+<div class="card animate-up">
+    <div class="card-header">
+        <h2><i class="bi bi-list-check" style="color:#6366f1;margin-right:8px;"></i>My Teaching Assignments</h2>
+    </div>
+    <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+            {% if assignments %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Subject</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in assignments %}
+                    <tr>
+                        <td style="color:#94a3b8; font-size:.8rem;">{{ forloop.counter }}</td>
+                        <td>
+                            <span style="font-weight:600; color:#0f172a;">{{ a.subject.name }}</span>
+                        </td>
+                        <td>{{ a.class_section.grade }}</td>
+                        <td>
+                            <span class="badge" style="background:#ede9fe; color:#7c3aed;">{{ a.class_section.section }}</span>
+                        </td>
+                        <td>
+                            <a href="/results/enter-marks/" class="btn btn-outline" style="padding:6px 14px; font-size:.78rem;">
+                                <i class="bi bi-pencil"></i> Enter Marks
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="padding:48px; text-align:center; color:#94a3b8;">
+                <i class="bi bi-inbox" style="font-size:3rem; display:block; margin-bottom:12px;"></i>
+                <p style="font-weight:600;">No assignments yet</p>
+                <p style="font-size:.85rem; margin-top:4px;">Contact your school admin to get assigned to classes.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% block title %}My Results{% endblock %}
+{% block page_title %}My Results{% endblock %}
+{% block nav_my_results %}active{% endblock %}
+
+{% block content %}
+
+<!-- Summary Cards -->
+<div class="stats-grid" style="margin-bottom:24px;">
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-purple"><i class="bi bi-percent"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ overall_percentage }}%</div>
+            <div class="stat-label">Overall Percentage</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up">
+        <div class="stat-icon {% if status == 'PASS' %}icon-green{% else %}icon-red{% endif %}">
+            <i class="bi bi-{% if status == 'PASS' %}patch-check{% else %}x-circle{% endif %}-fill"></i>
+        </div>
+        <div class="stat-info">
+            <div class="stat-value" style="color:{% if status == 'PASS' %}#10b981{% else %}#ef4444{% endif %};">
+                {{ status }}
+            </div>
+            <div class="stat-label">Final Status</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-sky"><i class="bi bi-journals"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ results|length }}</div>
+            <div class="stat-label">Subjects</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-amber"><i class="bi bi-calculator"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ total_obtained }}/{{ total_full }}</div>
+            <div class="stat-label">Total Marks</div>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Bar -->
+<div class="card animate-up" style="margin-bottom:24px;">
+    <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-weight:700; font-size:.95rem; color:#0f172a;">Overall Performance</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+                {% if overall_percentage >= 80 %}
+                    <span class="badge" style="background:#d1fae5;color:#065f46;padding:5px 12px;">🏆 Distinction</span>
+                {% elif overall_percentage >= 60 %}
+                    <span class="badge" style="background:#dbeafe;color:#1e40af;padding:5px 12px;">⭐ First Division</span>
+                {% elif overall_percentage >= 45 %}
+                    <span class="badge" style="background:#fef3c7;color:#92400e;padding:5px 12px;">✅ Second Division</span>
+                {% elif overall_percentage >= 40 %}
+                    <span class="badge" style="background:#e0f2fe;color:#0369a1;padding:5px 12px;">📋 Third Division</span>
+                {% elif results %}
+                    <span class="badge badge-fail" style="padding:5px 12px;">❌ Failed</span>
+                {% endif %}
+                <span style="font-size:.85rem; font-weight:700;
+                    color:{% if overall_percentage >= 60 %}#10b981{% elif overall_percentage >= 40 %}#f59e0b{% else %}#ef4444{% endif %};">
+                    {{ overall_percentage }}%
+                </span>
+            </div>
+        </div>
+        <div class="progress" style="height:10px;">
+            <div class="progress-bar {% if overall_percentage >= 60 %}progress-green{% elif overall_percentage >= 40 %}progress-amber{% else %}progress-red{% endif %}"
+                 style="width:{{ overall_percentage }}%;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:.72rem; color:#94a3b8;">
+            <span>0%</span>
+            <span style="color:#ef4444;">Fail (&lt;40%)</span>
+            <span style="color:#f59e0b;">Pass (40%)</span>
+            <span style="color:#10b981;">Good (60%+)</span>
+            <span>100%</span>
+        </div>
+    </div>
+</div>
+
+<!-- Results Table -->
+<div class="card animate-up">
+    <div class="card-header">
+        <h2><i class="bi bi-table" style="color:#6366f1;margin-right:8px;"></i>Subject-wise Result</h2>
+        <button onclick="window.print()" class="btn btn-outline" style="padding:6px 14px; font-size:.8rem;">
+            <i class="bi bi-printer"></i> Print
+        </button>
+    </div>
+    <div class="card-body" style="padding:0;">
+        {% if results %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Exam</th>
+                        <th>Subject</th>
+                        <th>Full Marks</th>
+                        <th>Pass Marks</th>
+                        <th>Obtained</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td style="color:#94a3b8; font-size:.8rem;">{{ forloop.counter }}</td>
+                        <td style="font-weight:600; color:#0f172a;">{{ r.exam }}</td>
+                        <td>{{ r.subject }}</td>
+                        <td style="text-align:center;">{{ r.full }}</td>
+                        <td style="text-align:center; color:#94a3b8;">{{ r.pass_marks }}</td>
+                        <td style="text-align:center; font-weight:700;
+                            color:{% if r.status == 'PASS' %}#10b981{% else %}#ef4444{% endif %};">
+                            {{ r.obtained }}
+                        </td>
+                        <td style="text-align:center;">
+                            <div style="display:flex; align-items:center; gap:8px; justify-content:center;">
+                                <div class="progress" style="width:60px; height:6px; flex-shrink:0;">
+                                    <div class="progress-bar {% if r.percentage >= 60 %}progress-green{% elif r.percentage >= 40 %}progress-amber{% else %}progress-red{% endif %}"
+                                         style="width:{{ r.percentage }}%;"></div>
+                                </div>
+                                <span style="font-size:.8rem; font-weight:600; min-width:40px;">{{ r.percentage }}%</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge {% if r.status == 'PASS' %}badge-pass{% else %}badge-fail{% endif %}">
+                                {{ r.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr style="background:#f8fafc; border-top:2px solid #e2e8f0;">
+                        <td colspan="5" style="padding:14px 16px; font-weight:700; color:#0f172a; font-size:.85rem;">
+                            Total
+                        </td>
+                        <td style="text-align:center; padding:14px 16px; font-weight:800; color:#0f172a;">
+                            {{ total_obtained }}
+                        </td>
+                        <td style="text-align:center; padding:14px 16px; font-weight:800;
+                            color:{% if overall_percentage >= 60 %}#10b981{% elif overall_percentage >= 40 %}#f59e0b{% else %}#ef4444{% endif %};">
+                            {{ overall_percentage }}%
+                        </td>
+                        <td style="padding:14px 16px;">
+                            <span class="badge {% if status == 'PASS' %}badge-pass{% else %}badge-fail{% endif %}" style="padding:5px 14px;">
+                                {{ status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        {% else %}
+        <div style="padding:60px; text-align:center; color:#94a3b8;">
+            <i class="bi bi-bar-chart" style="font-size:3.5rem; display:block; margin-bottom:16px; opacity:.4;"></i>
+            <p style="font-weight:700; font-size:1.05rem; color:#475569;">No results published yet</p>
+            <p style="font-size:.85rem; margin-top:6px;">Check back after your teacher enters marks.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+@media print {
+    .sidebar, .topbar, .btn-logout, button { display: none !important; }
+    .main-wrap { margin-left: 0; }
+    .page-content { padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+}
+</style>
+
+{% endblock %}

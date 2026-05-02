@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+{% block nav_student_dash %}active{% endblock %}
+
+{% block content %}
+
+<!-- Stats Row -->
+<div class="stats-grid">
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-purple"><i class="bi bi-percent"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ overall_pct }}%</div>
+            <div class="stat-label">Overall Percentage</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up">
+        <div class="stat-icon {% if status == 'PASS' %}icon-green{% elif status == 'FAIL' %}icon-red{% else %}icon-amber{% endif %}">
+            <i class="bi bi-{% if status == 'PASS' %}patch-check{% elif status == 'FAIL' %}x-circle{% else %}dash-circle{% endif %}-fill"></i>
+        </div>
+        <div class="stat-info">
+            <div class="stat-value" style="color:{% if status == 'PASS' %}#10b981{% elif status == 'FAIL' %}#ef4444{% else %}#f59e0b{% endif %};">
+                {{ status }}
+            </div>
+            <div class="stat-label">Overall Status</div>
+        </div>
+    </div>
+
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-sky"><i class="bi bi-journals"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ marks_count }}</div>
+            <div class="stat-label">Subjects Recorded</div>
+        </div>
+    </div>
+
+    {% if profile %}
+    <div class="stat-card animate-up">
+        <div class="stat-icon icon-amber"><i class="bi bi-123"></i></div>
+        <div class="stat-info">
+            <div class="stat-value" style="font-size:1.1rem;">{{ profile.symbol_number }}</div>
+            <div class="stat-label">Symbol Number</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Performance Card -->
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:24px;">
+
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-activity" style="color:#6366f1;margin-right:8px;"></i>Performance Overview</h2>
+        </div>
+        <div class="card-body">
+            <div style="margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                    <span style="font-size:.82rem; font-weight:600; color:#475569;">Overall Score</span>
+                    <span style="font-size:.82rem; font-weight:700;
+                        color:{% if overall_pct >= 60 %}#10b981{% elif overall_pct >= 40 %}#f59e0b{% else %}#ef4444{% endif %};">
+                        {{ overall_pct }}%
+                    </span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar {% if overall_pct >= 60 %}progress-green{% elif overall_pct >= 40 %}progress-amber{% else %}progress-red{% endif %}"
+                         style="width: {{ overall_pct }}%;"></div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+                {% if overall_pct >= 80 %}
+                    <span class="badge" style="background:#d1fae5;color:#065f46; font-size:.78rem; padding:5px 12px;">🏆 Distinction</span>
+                {% elif overall_pct >= 60 %}
+                    <span class="badge" style="background:#dbeafe;color:#1e40af; font-size:.78rem; padding:5px 12px;">⭐ First Division</span>
+                {% elif overall_pct >= 45 %}
+                    <span class="badge" style="background:#fef3c7;color:#92400e; font-size:.78rem; padding:5px 12px;">✅ Second Division</span>
+                {% elif overall_pct >= 40 %}
+                    <span class="badge" style="background:#e0f2fe;color:#0369a1; font-size:.78rem; padding:5px 12px;">📋 Third Division</span>
+                {% elif marks_count > 0 %}
+                    <span class="badge badge-fail" style="font-size:.78rem; padding:5px 12px;">❌ Failed</span>
+                {% else %}
+                    <span class="badge" style="background:#f1f5f9;color:#64748b; font-size:.78rem; padding:5px 12px;">📭 No Results Yet</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card animate-up">
+        <div class="card-header">
+            <h2><i class="bi bi-info-circle" style="color:#6366f1;margin-right:8px;"></i>My Information</h2>
+        </div>
+        <div class="card-body">
+            {% if profile %}
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid #f1f5f9;">
+                    <span style="font-size:.8rem; color:#64748b; font-weight:500;">Class</span>
+                    <span style="font-size:.85rem; font-weight:700; color:#0f172a;">{{ profile.class_section.grade }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid #f1f5f9;">
+                    <span style="font-size:.8rem; color:#64748b; font-weight:500;">Section</span>
+                    <span style="font-size:.85rem; font-weight:700; color:#0f172a;">{{ profile.class_section.section }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-size:.8rem; color:#64748b; font-weight:500;">Symbol No.</span>
+                    <span style="font-size:.85rem; font-weight:700; color:#0f172a;">{{ profile.symbol_number }}</span>
+                </div>
+            </div>
+            {% else %}
+            <div style="text-align:center; padding:24px; color:#94a3b8;">
+                <i class="bi bi-person-x" style="font-size:2rem; display:block; margin-bottom:8px;"></i>
+                <p style="font-size:.85rem;">Profile not set up yet. Contact your school admin.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<!-- Quick Link -->
+<div class="card animate-up">
+    <div class="card-body" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div>
+            <div style="font-weight:700; font-size:1rem; color:#0f172a; margin-bottom:4px;">View Full Result Sheet</div>
+            <div style="font-size:.82rem; color:#64748b;">See your marks for all subjects with pass/fail details.</div>
+        </div>
+        <a href="/results/my-results/" class="btn btn-primary">
+            <i class="bi bi-bar-chart-line"></i> View My Results
+        </a>
+    </div>
+</div>
+
+{% endblock %}
